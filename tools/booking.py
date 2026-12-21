@@ -1,8 +1,9 @@
 """Booking workflow page (/book/): three step-by-step forms (client, parent/carer,
-GP/referrer) on Netlify Forms. Health detail is limited to "how can we help".
+GP/referrer) on Netlify Forms. Contact and booking details only: no health
+detail, date of birth or file uploads. Clinical information goes by email or Halaxy.
 Without JavaScript every step shows at once, so the page still works.
 """
-from forms import text, textarea, select
+from forms import text, textarea, select, PRIVACY_NOTE
 
 SERVICES = ["Exercise physiology", "Physiotherapy", "Disability support work", "Not sure yet"]
 DELIVERY = ["Home visit", "Telehealth", "Either"]
@@ -54,20 +55,12 @@ def funding_step(f, who="you"):
     ]))
 
 
-def service_step(f, about="you"):
+def service_step(f, who="you"):
     return step("What are you looking for?", "", "".join([
         cards(f, "service", "Which service?", SERVICES, True),
         cards(f, "delivery", "Home visit or telehealth?", DELIVERY, True),
-    ]))
-
-
-def help_step(f, who="you"):
-    return step("How can we help?", "A sentence or two is plenty. We'll talk through the details with you.", "".join([
-        textarea(f, "how-can-we-help", f"What would {who} like help with?",
-                 "For example: the condition, injury or concern you're seeking support for.", required=True),
-        textarea(f, "goals", f"What would {who} like to be able to do?",
-                 "Optional. For example: walk to the beach, get back to netball, manage daily tasks with less fatigue."),
         cards(f, "referred", "Has a GP or another provider referred " + ("you" if who == "you" else "them") + "?", ["Yes", "No"]),
+        f'<div class="field full">{PRIVACY_NOTE}</div>',
     ]))
 
 
@@ -85,7 +78,7 @@ def contact_prefs(f):
         cards(f, "contact-method", "Best way to contact you", CONTACT, True),
         text(f, "contact-time", "Best time to reach you", hint="Optional. For example: after 3pm, or weekday mornings."),
         textarea(f, "first-contact", "Anything that would make first contact easier?",
-                 "Optional. For example: text before calling, or communication and sensory preferences."),
+                 "Optional. For example: text before calling."),
         select(f, "heard-about", "How did you hear about us?", HEARD),
     ])
 
@@ -121,13 +114,12 @@ def client_form():
     details = step("Your details", "", "".join([
         text(f, "first-name", "First name", True, autocomplete="given-name"),
         text(f, "last-name", "Last name", True, autocomplete="family-name"),
-        text(f, "dob", "Date of birth", type_="date", hint="Optional. Saves time at your first visit."),
         text(f, "phone", "Phone", True, "tel", "tel"),
         text(f, "email", "Email", True, "email", "email"),
         text(f, "suburb", "Suburb", True, autocomplete="address-level2"),
         contact_prefs(f),
     ]))
-    steps = "".join([service_step(f), help_step(f), funding_step(f), when_step(f), details,
+    steps = "".join([service_step(f), funding_step(f), when_step(f), details,
                      review_step(f, "I agree to Blossom contacting me about this booking request.")])
     return shell(f, "New booking request: client", steps, "Send booking request")
 
@@ -147,7 +139,7 @@ def carer_form():
         text(f, "email", "Email", True, "email", "email"),
         contact_prefs(f),
     ]))
-    steps = "".join([service_step(f), help_step(f, "they"), about, funding_step(f), when_step(f), details,
+    steps = "".join([service_step(f, "they"), about, funding_step(f), when_step(f), details,
                      review_step(f, "I agree to Blossom contacting me about this booking request, and the person I support has agreed to it (or I'm their guardian).")])
     return shell(f, "New booking request: parent or carer", steps, "Send booking request")
 
@@ -163,7 +155,6 @@ def referral_form():
     ]))
     client = step("Client details", "", "".join([
         text(f, "client-name", "Client's full name", True),
-        text(f, "client-dob", "Date of birth", type_="date"),
         text(f, "client-phone", "Client's phone", True, "tel"),
         text(f, "client-email", "Client's email", type_="email"),
         text(f, "suburb", "Suburb", True),
@@ -172,15 +163,14 @@ def referral_form():
     referral = step("Referral", "", "".join([
         cards(f, "service", "Service", SERVICES, True),
         cards(f, "delivery", "Home visit or telehealth?", DELIVERY, True),
-        textarea(f, "how-can-we-help", "Reason for referral", "The condition or concern, and what you'd like us to help with.", required=True),
         cards(f, "urgency", "How soon should we see them?", ["Routine", "Within 2 weeks", "Urgent"], True),
-        '<div class="field full"><label for="booking-referral-letter">Referral letter or care plan (optional)</label>'
-        '<span class="hint" id="booking-referral-letter-hint">PDF, Word or image, up to 8 MB.</span>'
-        '<input id="booking-referral-letter" name="referral-letter" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" aria-describedby="booking-referral-letter-hint"></div>',
+        '<div class="field full"><p class="fine form-note">Please don\'t include clinical details here. '
+        'Email the referral letter or care plan to <a href="mailto:hello@blossomtherapy.au">hello@blossomtherapy.au</a> '
+        'and we\'ll match it to this referral.</p></div>',
     ]))
     steps = "".join([you, client, referral, funding_step(f),
                      review_step(f, "The client (or their parent, carer or guardian) has agreed to this referral.")])
-    return shell(f, "New referral", steps, "Send referral", enctype=True)
+    return shell(f, "New referral", steps, "Send referral")
 
 
 PATHS = [

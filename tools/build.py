@@ -466,7 +466,7 @@ referrals = page_hero("Referral Form", "New clients and referrers: send us a ref
   <div class="wrap split" style="align-items:start">
     <div>
       <h2>Refer a client</h2>
-      <p>Use our online referral. It takes about 3 minutes, and you can attach a referral letter or care plan.</p>
+      <p>Use our online referral. It takes about 3 minutes. Email the referral letter or care plan to us separately.</p>
       <p><a class="btn" href="/book/#referrer">Make a referral</a></p>
       <p class="fine" style="margin-top:14px">Prefer paper? <a href="{file_url('Client-referral-form.pdf')}">Download the referral form (PDF)</a> and email it to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
     </div>
@@ -560,7 +560,7 @@ privacy = page_hero("Privacy Policy", "How we collect, use and protect your info
     <h2>What we collect</h2>
     <p>Contact details, date of birth, funding details (such as NDIS or Medicare), health information relevant to your care, referral information, and notes from your sessions.</p>
     <h2>How we collect it</h2>
-    <p>From you or your carer through our online booking forms, email, phone or in person, and from your referrer or other health providers with your consent. Our website forms ask only for contact and booking details and a short description of how we can help. Form submissions are processed by our website host, Netlify, which may store them outside Australia. Each submission is emailed to our team and then deleted from Netlify within about a day.</p>
+    <p>From you or your carer through our online booking forms, email, phone or in person, and from your referrer or other health providers with your consent. Our website forms ask only for contact and booking details. Please do not include health details in them. Form submissions are processed by our website host, Netlify, which may store them outside Australia. Each submission is emailed to our team and then deleted from Netlify within about a day.</p>
     <h2>How we store it</h2>
     <p>Client records and online forms are held in Halaxy, our practice management system, which stores data in Australia. This website does not store health information.</p>
     <h2>How we use and share it</h2>
