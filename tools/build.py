@@ -554,9 +554,9 @@ privacy = page_hero("Privacy Policy", "How we collect, use and protect your info
 <section class="sec">
   <div class="wrap prose">
     <!-- DRAFT for owner review. Not legal advice. Check against the OAIC guidance for health service providers before relying on it. -->
-    <p><strong>Last updated:</strong> [date]</p>
+    <p><strong>Last updated:</strong> 21 December 2026</p>
     <h2>Who we are</h2>
-    <p>Blossom Therapy and Supports [ABN to add] provides exercise physiology, physiotherapy and disability support services. We are bound by the Privacy Act 1988 (Cth) and the Australian Privacy Principles.</p>
+    <p>Blossom Therapy and Supports (ABN 68 687 674 881) provides exercise physiology, physiotherapy and disability support services. We are bound by the Privacy Act 1988 (Cth) and the Australian Privacy Principles.</p>
     <h2>What we collect</h2>
     <p>Contact details, date of birth, funding details (such as NDIS or Medicare), health information relevant to your care, referral information, and notes from your sessions.</p>
     <h2>How we collect it</h2>
